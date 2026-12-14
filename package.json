@@ -1,0 +1,26 @@
+{
+  "name": "parish-management-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20.9"},
+  "scripts": {
+    "dev": "node --env-file=.env scripts/dev.mjs",
+    "dev:api": "node --env-file=.env --watch api/server.mjs",
+    "dev:web": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start:web": "next start",
+    "start:api": "node --env-file=.env api/server.mjs",
+    "db:migrate": "node --env-file=.env scripts/database.mjs migrate",
+    "db:seed": "node --env-file=.env scripts/database.mjs seed",
+    "db:demo": "node --env-file=.env scripts/database.mjs demo",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "next": "^16.0.10",
+    "pg": "^8.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

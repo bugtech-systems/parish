@@ -1,0 +1,19 @@
+name: parish-management-system
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: parish
+      POSTGRES_PASSWORD: parish_local
+      POSTGRES_DB: parish
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - parish-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parish -d parish"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  parish-data:
